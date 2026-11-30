@@ -1,0 +1,40 @@
+name: Test ONOFF Wallet Frontend
+
+on:
+  pull_request:
+    paths:
+      - "wallet-core.js"
+      - "wallet-ui.js"
+      - "package.json"
+      - "site/wallet-beta/**"
+      - "tests/**"
+      - ".github/workflows/test-wallet.yml"
+  push:
+    branches: [main]
+    paths:
+      - "wallet-core.js"
+      - "wallet-ui.js"
+      - "package.json"
+      - "site/wallet-beta/**"
+      - "tests/**"
+      - ".github/workflows/test-wallet.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run wallet derivation tests
+        run: npm test
+      - name: Build browser wallet bundle
+        run: npm run build:wallet
+      - name: Verify the browser bundle exists
+        run: test -s site/wallet-beta/wallet.js
