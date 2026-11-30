@@ -69,6 +69,9 @@ function renderWallet(wallet) {
   document.querySelector("#wallet-phrase").textContent = wallet.mnemonic;
   document.querySelector("#phrase-reveal").hidden = true;
   document.querySelector("#toggle-phrase").textContent = "Afficher la phrase";
+  // Remove recovery-phrase copies from hidden screens after confirmation/restoration.
+  document.querySelector("#phrase-words").replaceChildren();
+  document.querySelector("#restore-mnemonic").value = "";
   showScreen("wallet");
 }
 
