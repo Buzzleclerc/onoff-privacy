@@ -6,6 +6,7 @@ on:
       - "wallet-core.js"
       - "wallet-ui.js"
       - "package.json"
+      - "package-lock.json.gz"
       - "site/wallet-beta/**"
       - "tests/**"
       - ".github/workflows/test-wallet.yml"
@@ -15,6 +16,7 @@ on:
       - "wallet-core.js"
       - "wallet-ui.js"
       - "package.json"
+      - "package-lock.json.gz"
       - "site/wallet-beta/**"
       - "tests/**"
       - ".github/workflows/test-wallet.yml"
@@ -30,17 +32,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Restore exact npm lockfile
+        run: gzip -dc package-lock.json.gz > package-lock.json
       - name: Install pinned dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Run wallet derivation tests
         run: npm test
       - name: Build browser wallet bundle
         run: npm run build:wallet
       - name: Verify the browser bundle exists
         run: test -s site/wallet-beta/wallet.js
-      - name: Upload generated npm lockfile for reproducible builds
-        uses: actions/upload-artifact@v4
-        with:
-          name: wallet-npm-lockfile
-          path: package-lock.json
-          if-no-files-found: error
