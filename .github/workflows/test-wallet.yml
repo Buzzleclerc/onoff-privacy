@@ -38,3 +38,9 @@ jobs:
         run: npm run build:wallet
       - name: Verify the browser bundle exists
         run: test -s site/wallet-beta/wallet.js
+      - name: Upload generated npm lockfile for reproducible builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: wallet-npm-lockfile
+          path: package-lock.json
+          if-no-files-found: error
