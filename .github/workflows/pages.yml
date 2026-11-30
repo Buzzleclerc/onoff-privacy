@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "wallet-core.js"
+      - "wallet-ui.js"
+      - "package.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
@@ -23,9 +26,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned wallet dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build wallet frontend
+        run: npm run build:wallet
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload privacy page
+      - name: Upload privacy page and wallet
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./site
